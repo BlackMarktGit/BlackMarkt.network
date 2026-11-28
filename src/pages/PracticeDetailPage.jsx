@@ -104,7 +104,7 @@ export default function PracticeDetailPage() {
               {practice.deliverables.map((item, idx) => {
                 const isExpanded = !!expandedItems[idx];
                 const detailText = ITEM_DESCRIPTIONS[item] ||
-                  `Our advisory team provides hands-on technical guidance, risk-adjusted structuring, and direct investor alignment across ${item.toLowerCase()}.`;
+                  `Our advisory team provides dedicated commercial structuring, risk allocation, and institutional investor alignment across this deliverable.`;
 
                 return (
                   <div

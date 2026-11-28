@@ -92,7 +92,7 @@ export default function IndustryDetailPage() {
               {industry.focusAreas.map((item, idx) => {
                 const isExpanded = !!expandedItems[idx];
                 const detailText = ITEM_DESCRIPTIONS[item] ||
-                  `Our advisory team coordinates commercial feasibility, risk mitigation, and international capital structuring across ${item.toLowerCase()}.`;
+                  `We provide strategic structuring, financial modelling, and capital deployment advisory across this focus area.`;
 
                 return (
                   <div

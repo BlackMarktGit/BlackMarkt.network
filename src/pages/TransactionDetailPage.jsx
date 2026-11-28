@@ -99,7 +99,7 @@ export default function TransactionDetailPage() {
               {tx.servicesDelivered.map((item, idx) => {
                 const isExpanded = !!expandedItems[idx];
                 const detailText = ITEM_DESCRIPTIONS[item] ||
-                  `Our advisory team deployed dedicated quantitative structuring, investor alignment, and execution discipline across ${item.toLowerCase()}.`;
+                  `Our advisory team delivered dedicated financial structuring, counterparty negotiations, and closing execution on this mandate milestone.`;
 
                 return (
                   <div
