@@ -143,7 +143,7 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Icon name="Phone" className="w-5 h-5 text-[#C9A227] shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-white block font-medium">Telephone / WhatsApp Business</span>
+                  <span className="text-white block font-medium">Telephone number</span>
                   <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="text-[#C9A227] hover:underline font-mono text-[15px] font-medium">
                     {COMPANY_INFO.phoneFormatted}
                   </a>

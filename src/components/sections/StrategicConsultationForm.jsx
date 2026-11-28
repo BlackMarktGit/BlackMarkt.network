@@ -141,7 +141,7 @@ export default function StrategicConsultationForm() {
                     <Icon name="Phone" className="w-4 h-4 text-[#C9A227]" />
                   </div>
                   <div>
-                    <span className="text-white block font-medium">Telephone / WhatsApp Business</span>
+                    <span className="text-white block font-medium">Telephone number</span>
                     <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="text-[#C9A227] hover:underline font-mono text-[13px] font-medium">
                       {COMPANY_INFO.phoneFormatted}
                     </a>
