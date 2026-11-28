@@ -8,13 +8,19 @@ import {
   ORIGINATION_ADVANTAGES,
   INDUSTRIES_DATA,
 } from '../data/platformData';
-import { ArrowRight, CheckCircle2, ChevronRight, Layers, Table } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronRight, ChevronDown, Layers, Table } from 'lucide-react';
 
 export default function InvestorsPage() {
   const [selectedPoolIdx, setSelectedPoolIdx] = useState(0);
   const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'table'
+  // Mobile accordion state for instant mobile navigation
+  const [mobileExpandedIdx, setMobileExpandedIdx] = useState(0);
 
   const activePool = MANDATE_ALIGNMENT_MATRIX[selectedPoolIdx] || MANDATE_ALIGNMENT_MATRIX[0];
+
+  const toggleMobileAccordion = (idx) => {
+    setMobileExpandedIdx((prev) => (prev === idx ? -1 : idx));
+  };
 
   return (
     <Layout>
@@ -84,24 +90,24 @@ export default function InvestorsPage() {
         ))}
       </section>
 
-      {/* Mandate Alignment Matrix Redesigned (Executive Cards + Comparative Table View) */}
-      <section id="mandate-matrix" className="p-8 sm:p-12 lg:p-16 rounded-[24px] bg-[#0B1320] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.7)] my-4 scroll-mt-24">
+      {/* Mandate Alignment Matrix Redesigned with Mobile-First UX */}
+      <section id="mandate-matrix" className="p-6 sm:p-10 lg:p-16 rounded-[24px] bg-[#0B1320] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.7)] my-4 scroll-mt-24">
         <div className="max-w-[1408px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-white/10">
             <div className="max-w-[700px]">
               <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block mb-2">
                 Strategic Fit &amp; Capital Architecture
               </span>
-              <h2 className="text-[28px] sm:text-[38px] font-headings font-medium text-white leading-tight">
+              <h2 className="text-[26px] sm:text-[34px] lg:text-[38px] font-headings font-medium text-white leading-tight">
                 Mandate Alignment Matrix
               </h2>
-              <p className="text-[#94A3B8] text-[15px] leading-relaxed mt-2">
+              <p className="text-[#94A3B8] text-[14px] sm:text-[15px] leading-relaxed mt-2">
                 How we map global liquidity pools with African growth assets according to ticket size, return horizons, and risk tolerance.
               </p>
             </div>
 
-            {/* Toggle View Mode */}
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[#050505] border border-white/10 self-start md:self-end">
+            {/* View Mode Toggle: Desktop / Tablet */}
+            <div className="hidden sm:flex items-center gap-2 p-1.5 rounded-xl bg-[#050505] border border-white/10 self-start md:self-end">
               <button
                 type="button"
                 onClick={() => setViewMode('cards')}
@@ -129,145 +135,235 @@ export default function InvestorsPage() {
             </div>
           </div>
 
-          {/* Cards View: Interactive Segmented Selector */}
-          {viewMode === 'cards' ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left Selector List */}
-              <div className="lg:col-span-5 flex flex-col gap-2.5">
-                {MANDATE_ALIGNMENT_MATRIX.map((row, idx) => {
-                  const isSelected = selectedPoolIdx === idx;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setSelectedPoolIdx(idx)}
-                      className={`w-full p-4.5 sm:p-5 rounded-2xl text-left border transition-all duration-200 cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#050505] border-[#C9A227] shadow-[0_4px_20px_rgba(201,162,39,0.15)] ring-1 ring-[#C9A227]/40'
-                          : 'bg-[#050505]/60 border-white/5 hover:border-white/15 hover:bg-[#050505]'
+          {/* ============================================================== */}
+          {/* MOBILE VIEW (< md): Accordion Cards for Seamless Navigation */}
+          {/* ============================================================== */}
+          <div className="md:hidden space-y-3.5">
+            {MANDATE_ALIGNMENT_MATRIX.map((row, idx) => {
+              const isOpen = mobileExpandedIdx === idx;
+              return (
+                <div
+                  key={idx}
+                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                    isOpen
+                      ? 'bg-[#050505] border-[#C9A227]/60 shadow-[0_4px_24px_rgba(201,162,39,0.15)] ring-1 ring-[#C9A227]/30'
+                      : 'bg-[#050505]/60 border-white/5'
+                  }`}
+                >
+                  {/* Accordion Header */}
+                  <button
+                    type="button"
+                    onClick={() => toggleMobileAccordion(idx)}
+                    className="w-full p-4.5 text-left flex items-center justify-between gap-3 cursor-pointer select-none"
+                    aria-expanded={isOpen}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#C9A227]' : 'bg-white/40'}`} />
+                      <span className={`font-headings text-[16px] font-medium ${isOpen ? 'text-[#C9A227]' : 'text-white'}`}>
+                        {row.category}
+                      </span>
+                    </div>
+                    <div
+                      className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? 'bg-[#C9A227] border-[#C9A227] text-[#050505] rotate-180'
+                          : 'border-white/15 text-[#94A3B8]'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className={`text-[15px] font-headings font-medium ${isSelected ? 'text-[#C9A227]' : 'text-white'}`}>
-                          {row.category}
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
+                  </button>
+
+                  {/* Accordion Body */}
+                  {isOpen && (
+                    <div className="px-5 pb-5 pt-1 border-t border-white/5 space-y-4 animate-fadeIn">
+                      <div>
+                        <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block mb-1.5">
+                          Investment Focus &amp; Return Profiles:
                         </span>
-                        <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-[#C9A227] translate-x-1' : 'text-white/20'}`} />
+                        <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed bg-[#0B1320] p-3.5 rounded-xl border border-white/5">
+                          {row.focus}
+                        </p>
                       </div>
-                      <span className="text-[12.5px] text-[#94A3B8] block mt-1 line-clamp-1">
-                        {row.focus}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
 
-              {/* Right Details Panel */}
-              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-[#050505] border border-[#C9A227]/30 shadow-2xl flex flex-col justify-between">
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                    <div>
-                      <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block">
-                        Capital Pool Profile
-                      </span>
-                      <h3 className="text-white font-headings text-[22px] sm:text-[26px] font-medium mt-1">
-                        {activePool.category}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="text-[#CBD5E1] text-[12px] font-sans uppercase tracking-wider block font-semibold mb-2">
-                      Investment Focus &amp; Return Profiles:
-                    </span>
-                    <p className="text-[14.5px] text-[#CBD5E1] leading-relaxed bg-[#0B1320] p-4 rounded-xl border border-white/5">
-                      {activePool.focus}
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="text-[#CBD5E1] text-[12px] font-sans uppercase tracking-wider block font-semibold mb-3">
-                      Preferred Transaction Instruments:
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {(activePool.preferredInstruments || activePool.instruments || '')
-                        .split(',')
-                        .map((inst, i) => (
-                          <span
-                            key={i}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070D18] border border-[#C9A227]/30 text-[#DFBA42] text-[12.5px] font-medium"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
-                            <span>{inst.trim()}</span>
-                          </span>
-                        ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-white/10 mt-6 flex items-center justify-between">
-                  <span className="text-[12px] text-[#94A3B8]">
-                    Confidential Mandate Origination
-                  </span>
-                  <Link
-                    to="/book-consultation"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#DFBA42] text-[#050505] font-semibold text-[13px] transition-all"
-                  >
-                    <span>Inquire on Mandate Fit</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Table View */
-            <div className="overflow-x-auto rounded-[16px] border border-white/10 bg-[#050505]">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-white/10 bg-[#070D18]">
-                    <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[28%]">
-                      Capital Pool
-                    </th>
-                    <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[40%]">
-                      Investment Focus &amp; Return Profiles
-                    </th>
-                    <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[32%]">
-                      Preferred Transaction Instruments
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5 text-[13.5px]">
-                  {MANDATE_ALIGNMENT_MATRIX.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-5 px-6 font-headings text-white font-medium align-top">
-                        <div className="flex items-center gap-2.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
-                          <span>{row.category}</span>
-                        </div>
-                      </td>
-                      <td className="py-5 px-6 text-[#CBD5E1] leading-relaxed align-top">
-                        {row.focus}
-                      </td>
-                      <td className="py-5 px-6 text-[#94A3B8] leading-relaxed align-top">
+                      <div>
+                        <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block mb-2">
+                          Preferred Transaction Instruments:
+                        </span>
                         <div className="flex flex-wrap gap-1.5">
                           {(row.preferredInstruments || row.instruments || '')
                             .split(',')
                             .map((inst, i) => (
                               <span
                                 key={i}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#070D18] border border-[#C9A227]/30 text-[#DFBA42] text-[12px] font-medium tracking-wide shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#070D18] border border-[#C9A227]/30 text-[#DFBA42] text-[12px] font-medium"
                               >
                                 <span className="w-1 h-1 rounded-full bg-[#C9A227]" />
                                 <span>{inst.trim()}</span>
                               </span>
                             ))}
                         </div>
-                      </td>
+                      </div>
+
+                      <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <Link
+                          to="/book-consultation"
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#C9A227] hover:bg-[#DFBA42] text-[#050505] font-semibold text-[13px] transition-all"
+                        >
+                          <span>Inquire on Mandate Alignment</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ============================================================== */}
+          {/* DESKTOP / TABLET VIEW (md and up) */}
+          {/* ============================================================== */}
+          <div className="hidden md:block">
+            {viewMode === 'cards' ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* Left Selector List */}
+                <div className="lg:col-span-5 flex flex-col gap-2.5">
+                  {MANDATE_ALIGNMENT_MATRIX.map((row, idx) => {
+                    const isSelected = selectedPoolIdx === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setSelectedPoolIdx(idx)}
+                        className={`w-full p-4.5 sm:p-5 rounded-2xl text-left border transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#050505] border-[#C9A227] shadow-[0_4px_20px_rgba(201,162,39,0.15)] ring-1 ring-[#C9A227]/40'
+                            : 'bg-[#050505]/60 border-white/5 hover:border-white/15 hover:bg-[#050505]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className={`text-[15px] font-headings font-medium ${isSelected ? 'text-[#C9A227]' : 'text-white'}`}>
+                            {row.category}
+                          </span>
+                          <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-[#C9A227] translate-x-1' : 'text-white/20'}`} />
+                        </div>
+                        <span className="text-[12.5px] text-[#94A3B8] block mt-1 line-clamp-1">
+                          {row.focus}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Right Details Panel */}
+                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-[#050505] border border-[#C9A227]/30 shadow-2xl flex flex-col justify-between">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                      <div>
+                        <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block">
+                          Capital Pool Profile
+                        </span>
+                        <h3 className="text-white font-headings text-[22px] sm:text-[26px] font-medium mt-1">
+                          {activePool.category}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-[#CBD5E1] text-[12px] font-sans uppercase tracking-wider block font-semibold mb-2">
+                        Investment Focus &amp; Return Profiles:
+                      </span>
+                      <p className="text-[14.5px] text-[#CBD5E1] leading-relaxed bg-[#0B1320] p-4 rounded-xl border border-white/5">
+                        {activePool.focus}
+                      </p>
+                    </div>
+
+                    <div>
+                      <span className="text-[#CBD5E1] text-[12px] font-sans uppercase tracking-wider block font-semibold mb-3">
+                        Preferred Transaction Instruments:
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {(activePool.preferredInstruments || activePool.instruments || '')
+                          .split(',')
+                          .map((inst, i) => (
+                            <span
+                              key={i}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070D18] border border-[#C9A227]/30 text-[#DFBA42] text-[12.5px] font-medium"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
+                              <span>{inst.trim()}</span>
+                            </span>
+                          ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-white/10 mt-6 flex items-center justify-between">
+                    <span className="text-[12px] text-[#94A3B8]">
+                      Confidential Mandate Origination
+                    </span>
+                    <Link
+                      to="/book-consultation"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#DFBA42] text-[#050505] font-semibold text-[13px] transition-all"
+                    >
+                      <span>Inquire on Mandate Fit</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* Table View */
+              <div className="overflow-x-auto rounded-[16px] border border-white/10 bg-[#050505]">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-white/10 bg-[#070D18]">
+                      <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[28%]">
+                        Capital Pool
+                      </th>
+                      <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[40%]">
+                        Investment Focus &amp; Return Profiles
+                      </th>
+                      <th className="py-4 px-6 text-[#C9A227] text-[12px] font-sans font-semibold uppercase tracking-wider w-[32%]">
+                        Preferred Transaction Instruments
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  </thead>
+                  <tbody className="divide-y divide-white/5 text-[13.5px]">
+                    {MANDATE_ALIGNMENT_MATRIX.map((row, idx) => (
+                      <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                        <td className="py-5 px-6 font-headings text-white font-medium align-top">
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
+                            <span>{row.category}</span>
+                          </div>
+                        </td>
+                        <td className="py-5 px-6 text-[#CBD5E1] leading-relaxed align-top">
+                          {row.focus}
+                        </td>
+                        <td className="py-5 px-6 text-[#94A3B8] leading-relaxed align-top">
+                          <div className="flex flex-wrap gap-1.5">
+                            {(row.preferredInstruments || row.instruments || '')
+                              .split(',')
+                              .map((inst, i) => (
+                                <span
+                                  key={i}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#070D18] border border-[#C9A227]/30 text-[#DFBA42] text-[12px] font-medium tracking-wide shadow-sm"
+                                >
+                                  <span className="w-1 h-1 rounded-full bg-[#C9A227]" />
+                                  <span>{inst.trim()}</span>
+                                </span>
+                              ))}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
