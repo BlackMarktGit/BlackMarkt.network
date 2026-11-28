@@ -44,17 +44,12 @@
     <div class="w-full max-w-md rounded-2xl bg-gradient-to-br from-[#0B1320]/95 via-[#070D18]/90 to-[#050505]/95 border border-[#C9A227]/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl p-8 relative z-10">
         <!-- Logo & Header -->
         <div class="text-center mb-8">
-            <div class="w-12 h-12 mx-auto rounded-xl bg-[#C9A227] flex items-center justify-center text-black font-black shadow-lg shadow-[#C9A227]/30 mb-4">
-                <i data-lucide="shield" class="w-6 h-6 text-black"></i>
-            </div>
-            <span class="text-[11px] font-mono text-[#C9A227] uppercase tracking-widest block font-semibold">
-                BLACK MARKT NETWORK
-            </span>
-            <h1 class="text-2xl font-headings font-bold text-white tracking-tight mt-1">
-                Executive Terminal
+            <img src="{{ asset('bmn-logo.png') }}" alt="Black Markt Logo" class="h-14 w-auto mx-auto object-contain mb-4">
+            <h1 class="text-xl font-bold text-white tracking-tight">
+                Black Markt Admin Login
             </h1>
             <p class="text-xs text-[#94A3B8] mt-1.5">
-                Institutional Mandates &bull; Advisory Governance
+                Enter your credentials to manage the website.
             </p>
         </div>
 

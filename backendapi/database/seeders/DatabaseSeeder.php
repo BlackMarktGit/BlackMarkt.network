@@ -41,9 +41,9 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@blackmarkt.network'],
             [
-                'name' => 'Black Markt Executive',
+                'name' => 'Black Markt Admin',
                 'username' => 'blackmarkt',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Blackmarkt100.'),
                 'role' => 'super_admin',
                 'avatar' => '/images/admin-avatar.png',
                 'is_active' => true,

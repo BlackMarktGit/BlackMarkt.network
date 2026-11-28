@@ -60,14 +60,12 @@
             :class="{ '-ml-64': !sidebarOpen }"
         >
             <!-- Logo Header -->
-            <div class="h-16 flex items-center px-6 border-b border-white/10 bg-[#0B1320]/60 gap-3">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-white font-bold text-base tracking-tight">
-                    <div class="w-8 h-8 rounded-lg bg-[#C9A227] flex items-center justify-center text-black font-black shadow-lg shadow-[#C9A227]/20">
-                        <i data-lucide="shield" class="w-4 h-4 text-black"></i>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-headings leading-none text-white tracking-wide text-sm font-semibold">BLACK MARKT</span>
-                        <span class="text-[9px] text-[#C9A227] font-mono tracking-widest uppercase mt-0.5">EXECUTIVE TERMINAL</span>
+            <div class="h-20 flex items-center px-6 border-b border-white/10 bg-[#0B1320]/60 gap-3">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
+                    <img src="{{ asset('bmn-logo.png') }}" alt="Black Markt Logo" class="h-10 w-auto object-contain shrink-0">
+                    <div class="min-w-0">
+                        <span class="block text-sm font-bold text-white tracking-wide truncate">Black Markt</span>
+                        <span class="text-[10px] text-[#C9A227] uppercase font-mono tracking-wider block">Admin Portal</span>
                     </div>
                 </a>
             </div>
