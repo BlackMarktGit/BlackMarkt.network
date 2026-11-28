@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In | Black Markt Enterprise CMS</title>
+    <title>Executive Access | Black Markt Network Consultancy</title>
     
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,16 +17,13 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            950: '#070C15',
-                            900: '#0B1320',
-                            850: '#0F172A',
-                            800: '#131F33',
-                            700: '#1E293B',
-                        },
-                        brand: {
-                            gold: '#C9A227',
-                            blue: '#2563EB',
+                        obsidian: '#050505',
+                        charcoal: '#070D18',
+                        navyCard: '#0B1320',
+                        gold: {
+                            400: '#DFBA42',
+                            500: '#C9A227',
+                            600: '#A68218',
                         }
                     },
                     fontFamily: {
@@ -37,146 +34,81 @@
             }
         }
     </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="h-full bg-navy-950 font-sans antialiased text-slate-100">
+<body class="h-full bg-[#050505] font-sans antialiased text-[#CBD5E1] flex items-center justify-center p-4 selection:bg-[#C9A227] selection:text-black relative overflow-hidden">
 
-    <div class="h-full flex flex-col md:flex-row">
-        <!-- ==========================================================================
-             LEFT SPLIT PANE: AUTHENTICATION FORM (Mirrored from Screenshot 4)
-             ========================================================================== -->
-        <div class="w-full md:w-[380px] lg:w-[420px] 2xl:w-[460px] bg-[#0F172A] p-8 sm:p-12 flex flex-col justify-between border-r border-slate-800/80 z-10 flex-shrink-0">
-            <div>
-                <!-- Brand Logo (Matching Screenshot 4) -->
-                <div class="flex items-center gap-3 mb-8">
-                    <div class="w-9 h-9 rounded-xl bg-[#C9A227] flex items-center justify-center text-slate-950 font-black shadow-lg shadow-[#C9A227]/25">
-                        <i data-lucide="layers" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-2xl font-bold tracking-tight text-white">agon</span>
-                </div>
+    <!-- Ambient Gold Glow in Background -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(201,162,39,0.15),transparent_70%)] pointer-events-none"></div>
 
-                <!-- Subtitle -->
-                <h1 class="text-base font-semibold text-slate-200 mb-6">Sign In Below</h1>
-
-                @if($errors->any())
-                <div class="mb-5 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
-                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                    <span>{{ $errors->first() }}</span>
-                </div>
-                @endif
-
-                <!-- Login Form -->
-                <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-4" x-data="{ showPass: false }">
-                    @csrf
-                    
-                    <!-- Email / Username Input -->
-                    <div>
-                        <label for="login" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                            Email/Username <span class="text-red-400">*</span>
-                        </label>
-                        <input 
-                            type="text" 
-                            name="login" 
-                            id="login" 
-                            value="{{ old('login', 'admin') }}" 
-                            required 
-                            autofocus
-                            placeholder="admin or admin@company.com"
-                            class="w-full px-3.5 py-2.5 bg-[#0B1320] border border-slate-700/80 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-                        >
-                    </div>
-
-                    <!-- Password Input with Show/Hide toggle -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="password" class="block text-xs font-semibold text-slate-300">
-                                Password <span class="text-red-400">*</span>
-                            </label>
-                            <a href="#" class="text-xs text-blue-400 hover:text-blue-300 transition">
-                                Lost your password?
-                            </a>
-                        </div>
-                        <div class="relative">
-                            <input 
-                                :type="showPass ? 'text' : 'password'" 
-                                name="password" 
-                                id="password" 
-                                value="admin"
-                                required 
-                                placeholder="Enter password"
-                                class="w-full pl-3.5 pr-10 py-2.5 bg-[#0B1320] border border-slate-700/80 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-                            >
-                            <button 
-                                type="button" 
-                                @click="showPass = !showPass" 
-                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200"
-                            >
-                                <i data-lucide="eye" x-show="!showPass" class="w-4 h-4"></i>
-                                <i data-lucide="eye-off" x-show="showPass" class="w-4 h-4" x-cloak></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Remember Me Checkbox -->
-                    <div class="flex items-center pt-1">
-                        <input 
-                            type="checkbox" 
-                            name="remember" 
-                            id="remember" 
-                            checked
-                            class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900"
-                        >
-                        <label for="remember" class="ml-2 text-xs text-slate-300 cursor-pointer select-none">
-                            Remember me?
-                        </label>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <div class="pt-2">
-                        <button 
-                            type="submit" 
-                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm rounded-lg shadow-lg shadow-blue-600/30 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-[#0F172A]"
-                        >
-                            <i data-lucide="log-in" class="w-4 h-4"></i>
-                            <span>Sign in</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Demo Credentials Helper Callout -->
-                <div class="mt-8 p-3 rounded-lg bg-blue-950/40 border border-blue-500/20 text-[11px] text-blue-200/90 font-mono space-y-1">
-                    <p class="font-bold text-blue-300">Quick Demo Access:</p>
-                    <p>Username: <span class="text-white font-semibold">admin</span></p>
-                    <p>Password: <span class="text-white font-semibold">admin</span> (or <span class="text-white">password</span>)</p>
-                </div>
+    <div class="w-full max-w-md rounded-2xl bg-gradient-to-br from-[#0B1320]/95 via-[#070D18]/90 to-[#050505]/95 border border-[#C9A227]/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl p-8 relative z-10">
+        <!-- Logo & Header -->
+        <div class="text-center mb-8">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-[#C9A227] flex items-center justify-center text-black font-black shadow-lg shadow-[#C9A227]/30 mb-4">
+                <i data-lucide="shield" class="w-6 h-6 text-black"></i>
             </div>
-
-            <!-- Left Footer Branding -->
-            <div class="pt-8 text-[11px] text-slate-500 font-mono">
-                Black Markt Sovereign Capital Governance
-            </div>
+            <span class="text-[11px] font-mono text-[#C9A227] uppercase tracking-widest block font-semibold">
+                BLACK MARKT NETWORK
+            </span>
+            <h1 class="text-2xl font-headings font-bold text-white tracking-tight mt-1">
+                Executive Terminal
+            </h1>
+            <p class="text-xs text-[#94A3B8] mt-1.5">
+                Institutional Mandates &bull; Advisory Governance
+            </p>
         </div>
 
-        <!-- ==========================================================================
-             RIGHT SPLIT PANE: ARCHITECTURAL BACKDROP (Mirrored from Screenshot 4)
-             ========================================================================== -->
-        <div class="hidden md:block flex-1 relative bg-cover bg-center overflow-hidden" style="background-image: url('/images/cities/london.jpg');">
-            <!-- Vignette & Luxury Gradient Overlays -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0B1320]/40 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+        @if($errors->any())
+            <div class="mb-5 p-3 rounded-lg bg-red-950/40 border border-red-500/40 text-red-200 text-xs">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
-            <!-- Floating City Telemetry Tag -->
-            <div class="absolute top-8 right-8 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white text-xs font-mono flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#C9A227] animate-ping"></span>
-                <span>LONDON • GLOBAL ADVISORY HQ</span>
+        <!-- Form -->
+        <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-4">
+            @csrf
+            <div>
+                <label class="block text-[11px] uppercase tracking-wider text-[#CBD5E1] font-mono mb-2 font-semibold">
+                    Authorized Email / Identifier
+                </label>
+                <input 
+                    type="text" 
+                    name="login" 
+                    required 
+                    value="{{ old('login') }}"
+                    placeholder="admin@blackmarkt.network"
+                    class="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-xs focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner font-mono"
+                >
             </div>
 
-            <!-- Bottom Right Watermark & Platform Version (Matching Screenshot 4) -->
-            <div class="absolute bottom-8 right-8 text-right text-white drop-shadow-md">
-                <h2 class="text-xl font-bold tracking-tight text-white mb-0.5">Archi Elite / Black Markt</h2>
-                <p class="text-xs text-slate-300 font-mono">Copyright {{ date('Y') }} &copy; Archi Elite. Version 1.20.0</p>
+            <div>
+                <label class="block text-[11px] uppercase tracking-wider text-[#CBD5E1] font-mono mb-2 font-semibold">
+                    Access Password
+                </label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    required 
+                    placeholder="••••••••••••"
+                    class="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-xs focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner font-mono"
+                >
             </div>
+
+            <div class="pt-2">
+                <button 
+                    type="submit" 
+                    class="w-full h-11 rounded-lg bg-[#C9A227] hover:bg-[#DFBA42] text-black font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_4px_20px_rgba(201,162,39,0.3)] flex items-center justify-center gap-2"
+                >
+                    <span>Authenticate Session</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-black"></i>
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-8 pt-4 border-t border-white/10 text-center">
+            <a href="https://blackmarkt.network" class="text-[11px] text-[#94A3B8] hover:text-[#C9A227] transition-colors font-mono">
+                &larr; Return to Public Portal
+            </a>
         </div>
     </div>
 
