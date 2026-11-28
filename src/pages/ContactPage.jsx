@@ -177,13 +177,13 @@ export default function ContactPage() {
             <p className="text-[14px] text-[#94A3B8] leading-relaxed mb-4">
               Schedule a dedicated discussion with our strategic advisory team to review your transaction parameters.
             </p>
-            <a
-              href="/book-consultation"
+            <Link
+              to="/book-consultation"
               className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#C9A227] hover:bg-[#DFBA42] text-[#050505] font-semibold text-[13.5px] transition-all shadow-[0_4px_16px_rgba(201,162,39,0.25)]"
             >
               <span>Book Consultation</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
 

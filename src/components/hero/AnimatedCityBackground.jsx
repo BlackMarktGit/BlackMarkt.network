@@ -204,8 +204,8 @@ export default function AnimatedCityBackground() {
       {/* Bottom Ground Vignette */}
       <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent z-[3]" />
 
-      {/* 5. Clean, Refined City & District Label (Only City Name in ALL CAPS, District in Sentence Case) */}
-      <div className="absolute bottom-4 left-6 sm:left-10 md:left-16 z-30 pointer-events-none flex items-center gap-2">
+      {/* 5. Clean, Refined City & District Label (Right Aligned) */}
+      <div className="absolute bottom-4 right-6 sm:right-10 md:right-16 z-30 pointer-events-none flex items-center justify-end gap-2 text-right">
         <span className="w-2 h-2 rounded-full bg-[#C9A227] animate-pulse shrink-0" />
         <span className="text-[12px] sm:text-[13px] font-sans font-medium text-white/90">
           <strong className="uppercase text-[#C9A227] font-semibold tracking-wider">{activeCity.name}</strong>

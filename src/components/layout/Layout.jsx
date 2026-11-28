@@ -31,7 +31,7 @@ export default function Layout({ children, fullBleed = false, className = '' }) 
       <NavBar />
 
       {/* Main Page Content */}
-      <main className={`w-full max-w-full overflow-x-hidden flex-1 ${fullBleed ? 'flex flex-col' : 'max-w-[1408px] mx-auto px-4 sm:px-6 md:px-8 pb-12 flex flex-col gap-6 w-full'} ${className}`}>
+      <main className={`w-full max-w-full overflow-x-hidden flex-1 pt-[76px] sm:pt-[86px] md:pt-[94px] ${fullBleed ? 'flex flex-col' : 'max-w-[1408px] mx-auto px-4 sm:px-6 md:px-8 pb-12 flex flex-col gap-6 w-full'} ${className}`}>
         {children}
       </main>
 

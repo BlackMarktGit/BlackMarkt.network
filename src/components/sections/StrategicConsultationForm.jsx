@@ -155,7 +155,12 @@ export default function StrategicConsultationForm() {
                     </div>
                     <div>
                       <span className="text-white block font-medium">{desk.desk}</span>
-                      <a href={`mailto:${desk.email}`} className="text-[#C9A227] hover:underline text-[13px]">
+                      {desk.desc && (
+                        <span className="text-[12px] text-[#94A3B8] block leading-tight mb-0.5">
+                          {desk.desc}
+                        </span>
+                      )}
+                      <a href={`mailto:${desk.email}`} className="text-[#C9A227] hover:underline font-mono text-[13px] font-medium break-all">
                         {desk.email}
                       </a>
                     </div>

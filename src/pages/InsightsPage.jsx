@@ -28,11 +28,11 @@ export default function InsightsPage() {
           </div>
 
           <h1 className="text-[38px] sm:text-[56px] lg:text-[68px] font-headings font-medium tracking-tight text-white leading-[1.02]">
-            Industry Insights &amp; Market Intelligence
+            Market Intelligence &amp; Strategic Perspectives
           </h1>
 
           <p className="text-[18px] sm:text-[22px] text-[#CBD5E1] leading-relaxed max-w-[820px] font-body">
-            Factual research, strategic perspectives, and sector analyses examining capital allocation, infrastructure development, and commercial growth across African markets.
+            Navigating African growth markets requires more than headline macroeconomic data—it demands granular insight into capital flows, regulatory evolution, currency dynamics, and sector-level bankability. Through our research briefings and market commentary, Black Markt Network Consultancy shares institutional perspectives for investors, sponsors, and policymakers.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">

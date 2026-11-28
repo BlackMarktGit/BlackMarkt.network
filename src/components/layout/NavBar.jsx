@@ -48,7 +48,7 @@ export default function NavBar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
           scrolled
             ? 'bg-[#050505]/95 backdrop-blur-xl border-b border-[#C9A227]/25 shadow-[0_12px_32px_rgba(0,0,0,0.7)] py-2 sm:py-2.5'
             : 'bg-[#050505]/90 backdrop-blur-md border-b border-white/10 py-2.5 sm:py-3.5'

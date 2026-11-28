@@ -1,13 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import Icon from '../components/common/Icon';
 import { INDUSTRIES_DATA } from '../data/platformData';
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ITEM_DESCRIPTIONS } from '../data/itemDescriptions';
+import { ArrowRight, CheckCircle2, ChevronRight, ChevronDown } from 'lucide-react';
 
 export default function IndustryDetailPage() {
   const { slug } = useParams();
   const industry = INDUSTRIES_DATA.find((i) => i.slug === slug) || INDUSTRIES_DATA[0];
+
+  // State to track expanded focus items; first item expanded by default
+  const [expandedItems, setExpandedItems] = useState({ 0: true });
+
+  const toggleItem = (index) => {
+    setExpandedItems((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }));
+  };
 
   return (
     <Layout>
@@ -54,7 +65,7 @@ export default function IndustryDetailPage() {
 
       {/* Main Content Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-4">
-        {/* Left Column: Sector Overview */}
+        {/* Left Column: Sector Overview & Expandable Focus Areas */}
         <div className="lg:col-span-8 p-8 sm:p-12 rounded-[24px] bg-[#0B1320] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)] space-y-6">
           <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block">
             Sector Involvement &amp; Advisory Scope
@@ -72,16 +83,60 @@ export default function IndustryDetailPage() {
           </div>
 
           <div className="pt-6 border-t border-white/10">
-            <h3 className="text-white font-headings text-[20px] font-medium mb-4">
-              Key Transaction &amp; Advisory Focus Areas
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {industry.focusAreas.map((area, i) => (
-                <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#050505]/60 border border-white/5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C9A227] shrink-0 mt-0.5" />
-                  <span className="text-[13.5px] text-[#CBD5E1]">{area}</span>
-                </div>
-              ))}
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-white font-headings text-[20px] font-medium">
+                Key Transaction &amp; Advisory Focus Areas
+              </h3>
+              <span className="text-[12px] text-[#94A3B8]">
+                Click item to expand details
+              </span>
+            </div>
+
+            {/* Expandable Listings with Developed Empirical Content */}
+            <div className="space-y-3">
+              {industry.focusAreas.map((item, idx) => {
+                const isExpanded = !!expandedItems[idx];
+                const detailText = ITEM_DESCRIPTIONS[item] ||
+                  `Our advisory team coordinates commercial feasibility, risk mitigation, and international capital structuring across ${item.toLowerCase()}.`;
+
+                return (
+                  <div
+                    key={idx}
+                    className={`rounded-xl border transition-all duration-200 overflow-hidden ${
+                      isExpanded
+                        ? 'bg-[#050505] border-[#C9A227]/40 shadow-md'
+                        : 'bg-[#050505]/60 border-white/5 hover:border-white/15'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(idx)}
+                      className="w-full p-4 text-left flex items-center justify-between gap-3 cursor-pointer select-none"
+                      aria-expanded={isExpanded}
+                    >
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${isExpanded ? 'text-[#C9A227]' : 'text-[#94A3B8]'}`} />
+                        <span className={`text-[14px] font-medium transition-colors ${isExpanded ? 'text-white' : 'text-[#CBD5E1]'}`}>
+                          {item}
+                        </span>
+                      </div>
+                      <div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180 text-[#C9A227]' : 'text-[#94A3B8]'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </div>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="px-5 pb-4 pt-1 border-t border-white/5 text-[13.5px] text-[#94A3B8] leading-relaxed animate-fadeIn">
+                        <p>{detailText}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

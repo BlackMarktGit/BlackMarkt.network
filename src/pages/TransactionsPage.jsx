@@ -1,18 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
-import { TRANSACTIONS_DATA, TRANSACTION_MANDATES, LIFECYCLE_STEPS } from '../data/platformData';
-import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
+import { TRANSACTIONS_DATA, LIFECYCLE_STEPS } from '../data/platformData';
+import { ArrowRight, MapPin, CheckCircle2, ChevronRight } from 'lucide-react';
 
 export default function TransactionsPage() {
-  const [selectedSector, setSelectedSector] = useState('All');
-
-  const sectors = ['All', ...new Set(TRANSACTIONS_DATA.map((t) => t.sector))];
-
-  const filtered = selectedSector === 'All'
-    ? TRANSACTIONS_DATA
-    : TRANSACTIONS_DATA.filter((t) => t.sector === selectedSector);
-
   return (
     <Layout>
       {/* Header Banner */}
@@ -21,7 +13,7 @@ export default function TransactionsPage() {
           <div className="flex items-center gap-2 text-[#C9A227]">
             <span className="w-2 h-2 rounded-full bg-[#C9A227]" />
             <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.18em] uppercase">
-              TRANSACTION ADVISORY & EXECUTION
+              TRANSACTION ADVISORY &amp; EXECUTION
             </span>
           </div>
 
@@ -51,44 +43,9 @@ export default function TransactionsPage() {
         </div>
       </section>
 
-      {/* Advisory Capabilities Overview */}
-      <section id="mandate-types" className="p-8 sm:p-10 rounded-[24px] bg-[#050505] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)] my-4 scroll-mt-24">
-        <span className="text-[#C9A227] text-[11px] font-sans font-semibold uppercase tracking-wider block mb-3">
-          Transaction Mandate Types
-        </span>
-        <div className="flex flex-wrap gap-2.5">
-          {TRANSACTION_MANDATES.map((mandate, i) => (
-            <span
-              key={i}
-              className="px-4 py-2 rounded-full bg-[#0B1320] border border-white/10 text-[13px] text-[#CBD5E1]"
-            >
-              {mandate}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* Sector Filter Chips */}
-      <section className="flex items-center gap-2 overflow-x-auto py-2 my-2 no-scrollbar">
-        <span className="text-[12px] text-[#94A3B8] font-semibold uppercase tracking-wider mr-2">Filter:</span>
-        {sectors.map((sec) => (
-          <button
-            key={sec}
-            onClick={() => setSelectedSector(sec)}
-            className={`px-4 py-2 rounded-full text-[13px] font-medium transition-all ${
-              selectedSector === sec
-                ? 'bg-[#C9A227] text-black font-semibold shadow-md'
-                : 'bg-[#0B1320] text-[#CBD5E1] hover:text-white border border-white/10 hover:border-[#C9A227]/30'
-            }`}
-          >
-            {sec}
-          </button>
-        ))}
-      </section>
-
-      {/* Selected Mandate Profiles Grid */}
-      <section id="mandate-profiles" className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4 scroll-mt-24">
-        {filtered.map((tx) => (
+      {/* Selected Mandate Profiles Grid (Direct Ingestion without Filters or Capsules) */}
+      <section id="mandate-profiles" className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6 scroll-mt-24">
+        {TRANSACTIONS_DATA.map((tx) => (
           <div
             key={tx.slug}
             className="p-8 rounded-[20px] bg-[#0B1320] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)] flex flex-col justify-between hover:border-[#C9A227]/40 hover:-translate-y-1 transition-all duration-300 group"
@@ -134,7 +91,7 @@ export default function TransactionsPage() {
                 to={`/transactions/${tx.slug}`}
                 className="text-[13px] font-semibold text-[#CBD5E1] group-hover:text-[#C9A227] transition-colors flex items-center gap-1.5"
               >
-                <span>Full Mandate Dossier</span>
+                <span>Explore Transaction Scope</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -142,7 +99,7 @@ export default function TransactionsPage() {
         ))}
       </section>
 
-      {/* 4-Stage Lifecycle Section */}
+      {/* The Four-Stage Execution Lifecycle with Lifecycle Connection */}
       <section id="lifecycle" className="p-8 sm:p-12 lg:p-16 rounded-[24px] bg-[#050505] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.7)] my-4 scroll-mt-24">
         <div className="max-w-[1408px] mx-auto">
           <div className="max-w-[700px] mb-10">
@@ -150,32 +107,48 @@ export default function TransactionsPage() {
               Execution Rigor
             </span>
             <h2 className="text-[28px] sm:text-[38px] font-headings font-medium text-white leading-tight">
-              Our 4-Stage Advisory Lifecycle
+              The Four-Stage Execution Lifecycle
             </h2>
             <p className="text-[#94A3B8] text-[15px] leading-relaxed mt-2">
-              Structured methodology designed to ensure deal clarity, risk mitigation, and successful financial closing.
+              Structured methodology designed to ensure commercial clarity, institutional diligence, and financial closing.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {LIFECYCLE_STEPS.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 rounded-[16px] bg-[#0B1320] border border-white/10 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-headings text-[26px] font-bold text-[#C9A227] block mb-2">
-                    {step.step}
-                  </span>
-                  <h3 className="text-white font-headings text-[17px] font-medium mb-2 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-[#94A3B8] text-[13px] leading-relaxed">
-                    {step.desc}
-                  </p>
+          <div className="relative">
+            {/* Desktop Horizontal Connecting Rail */}
+            <div className="hidden lg:block absolute top-[44px] left-[6%] right-[6%] h-[2px] bg-gradient-to-r from-[#C9A227]/20 via-[#C9A227]/60 to-[#C9A227]/20 z-0 pointer-events-none" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+              {LIFECYCLE_STEPS.map((step, idx) => (
+                <div
+                  key={step.step}
+                  className="p-7 sm:p-8 rounded-[20px] bg-[#0B1320] border border-white/10 flex flex-col justify-between hover:border-[#C9A227]/40 transition-all duration-300 group shadow-lg"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-11 h-11 rounded-xl bg-[#050505] border border-[#C9A227]/40 text-[#C9A227] flex items-center justify-center font-mono font-semibold text-[15px] shadow-[0_0_15px_rgba(201,162,39,0.15)] group-hover:scale-105 group-hover:border-[#C9A227] transition-all">
+                        {step.step}
+                      </div>
+
+                      {idx < LIFECYCLE_STEPS.length - 1 && (
+                        <div className="hidden lg:flex items-center text-[#C9A227]/60">
+                          <ChevronRight className="w-5 h-5 group-hover:translate-x-1 group-hover:text-[#C9A227] transition-all" />
+                        </div>
+                      )}
+                    </div>
+
+                    <h3 className="text-white font-headings text-[17px] font-medium mb-2.5 leading-snug group-hover:text-[#C9A227] transition-colors">
+                      {step.title}
+                    </h3>
+                    <p className="text-[#94A3B8] text-[13px] leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  <div className="w-full h-[2px] bg-white/10 group-hover:bg-[#C9A227] transition-colors mt-6" />
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
