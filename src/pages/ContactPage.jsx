@@ -85,9 +85,18 @@ export default function ContactPage() {
 
   return (
     <Layout>
-      {/* Hero Header */}
-      <section className="relative w-full rounded-[20px] sm:rounded-[24px] bg-[#0B1320] border border-[#C9A227]/20 p-6 sm:p-12 lg:p-16 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] my-2">
-        <div className="max-w-[960px] flex flex-col gap-4 sm:gap-6">
+      {/* Hero Header with Layered Gradient Depth & Ambient Radial Lighting */}
+      <section className="relative w-full rounded-[20px] sm:rounded-[24px] bg-gradient-to-br from-[#0B1320] via-[#070D18] to-[#050505] border border-[#C9A227]/30 p-6 sm:p-12 lg:p-16 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] my-2">
+        <div
+          className="absolute -top-24 -right-24 w-[500px] h-[500px] pointer-events-none opacity-25"
+          style={{
+            background: 'radial-gradient(circle, rgba(201, 162, 39, 0.3) 0%, transparent 70%)',
+            filter: 'blur(60px)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505]/60 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 max-w-[960px] flex flex-col gap-4 sm:gap-6">
           <div className="flex items-center gap-3 text-caption text-[#C9A227]">
             <span className="w-2 h-2 rounded-full bg-[#C9A227]" />
             <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.18em] uppercase">
@@ -188,9 +197,22 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Right Column: Custom Modern Form */}
-        <div id="mandate-enquiry" className="lg:col-span-7 p-6 sm:p-10 lg:p-12 rounded-[20px] sm:rounded-[24px] bg-[#0B1320] border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)] scroll-mt-24">
-          {formSent ? (
+        {/* Right Column: Custom Modern Form with Gradient Glass & Ambient Glow */}
+        <div
+          id="mandate-enquiry"
+          className="relative lg:col-span-7 p-6 sm:p-10 lg:p-12 rounded-[20px] sm:rounded-[24px] bg-gradient-to-br from-[#0B1320]/95 via-[#070D18]/90 to-[#050505]/95 border border-[#C9A227]/30 shadow-[0_25px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl scroll-mt-24 overflow-hidden"
+        >
+          {/* Subtle Ambient Radial Highlight */}
+          <div
+            className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none opacity-20"
+            style={{
+              background: 'radial-gradient(circle at top right, rgba(201, 162, 39, 0.25) 0%, transparent 70%)',
+              filter: 'blur(50px)',
+            }}
+          />
+
+          <div className="relative z-10">
+            {formSent ? (
             <div className="text-center py-12 space-y-4">
               <div className="w-16 h-16 rounded-full bg-[#050505] border border-[#C9A227] text-[#C9A227] mx-auto flex items-center justify-center">
                 <Check className="w-8 h-8 text-[#C9A227]" />
@@ -424,6 +446,7 @@ export default function ContactPage() {
               </div>
             </form>
           )}
+          </div>
         </div>
       </section>
     </Layout>

@@ -8,9 +8,18 @@ import { ArrowRight } from 'lucide-react';
 export default function IndustriesPage() {
   return (
     <Layout>
-      {/* Header Banner */}
-      <section className="relative w-full rounded-[24px] bg-[#0B1320] border border-[#C9A227]/20 p-8 sm:p-14 lg:p-20 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] my-2">
-        <div className="max-w-[960px] flex flex-col gap-5">
+      {/* Header Banner with Layered Gradient Depth & Ambient Radial Lighting */}
+      <section className="relative w-full rounded-[24px] bg-gradient-to-br from-[#0B1320] via-[#070D18] to-[#050505] border border-[#C9A227]/30 p-8 sm:p-14 lg:p-20 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] my-2">
+        <div
+          className="absolute -top-24 -right-24 w-[500px] h-[500px] pointer-events-none opacity-25"
+          style={{
+            background: 'radial-gradient(circle, rgba(201, 162, 39, 0.3) 0%, transparent 70%)',
+            filter: 'blur(60px)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050505]/60 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 max-w-[960px] flex flex-col gap-5">
           <div className="flex items-center gap-2 text-[#C9A227]">
             <span className="w-2 h-2 rounded-full bg-[#C9A227]" />
             <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.18em] uppercase">

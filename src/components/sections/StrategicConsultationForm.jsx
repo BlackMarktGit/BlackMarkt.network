@@ -183,9 +183,18 @@ export default function StrategicConsultationForm() {
             </div>
           </div>
 
-          {/* Right Column: Custom Modern Form */}
+          {/* Right Column: Custom Modern Form with Glass Gradient & Backdrop Blur */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-[22px] bg-[#0B1320] border border-white/10 shadow-2xl relative">
+            <div className="p-8 sm:p-10 rounded-[22px] bg-gradient-to-br from-[#0B1320]/95 via-[#070D18]/90 to-[#050505]/95 border border-[#C9A227]/30 shadow-[0_25px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl relative overflow-hidden">
+              {/* Soft Ambient Corner Glow */}
+              <div
+                className="absolute top-0 right-0 w-[350px] h-[350px] pointer-events-none opacity-20"
+                style={{
+                  background: 'radial-gradient(circle at top right, rgba(201, 162, 39, 0.3) 0%, transparent 70%)',
+                  filter: 'blur(50px)',
+                }}
+              />
+              <div className="relative z-10">
               {submitted ? (
                 <div className="py-12 px-4 text-center space-y-6">
                   <div className="w-16 h-16 mx-auto rounded-full bg-[#C9A227]/10 border border-[#C9A227] flex items-center justify-center text-[#C9A227]">
@@ -424,6 +433,7 @@ export default function StrategicConsultationForm() {
                   </div>
                 </form>
               )}
+              </div>
             </div>
           </div>
         </div>
