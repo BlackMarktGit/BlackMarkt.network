@@ -86,9 +86,9 @@ export default function PrivacyPolicyPage() {
               <ActionButton
                 href="mailto:data-protection@blackmarkt.network?subject=Privacy%20Inquiry%20-%20Data%20Protection%20Office"
                 variant="primary"
-                className="w-full text-[13px] py-2.5"
+                className="w-full text-[13px] py-2.5 h-auto min-h-[44px] justify-center gap-2 whitespace-normal text-center"
               >
-                Contact Data Protection Officer &rarr;
+                Contact Data Protection Officer
               </ActionButton>
             </div>
           </div>
@@ -615,9 +615,9 @@ export default function PrivacyPolicyPage() {
               <ActionButton
                 href="mailto:data-protection@blackmarkt.network?subject=Subject%20Access%20Request%20-%20Data%20Protection"
                 variant="primary"
-                className="w-auto px-6 py-2.5 text-[13px] shrink-0"
+                className="w-full sm:w-auto px-6 py-2.5 text-[13px] h-auto min-h-[44px] justify-center gap-2 whitespace-normal text-center shrink-0"
               >
-                Submit Data Request &rarr;
+                Submit Data Request
               </ActionButton>
             </div>
 
