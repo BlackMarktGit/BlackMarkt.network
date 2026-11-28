@@ -14,9 +14,9 @@ export default function ActionButton({
   const isDark = variant === 'on-dark';
 
   const baseStyles = `
-    group/action inline-flex items-center justify-between gap-1 border-0 select-none cursor-pointer
-    no-underline rounded-[8px] font-body text-[14px] font-semibold tracking-[-0.02em] leading-none
-    whitespace-nowrap transition-all duration-200 focus-visible:outline-none h-[52px] px-4
+    group/action inline-flex items-center justify-between gap-2 border-0 select-none cursor-pointer
+    no-underline rounded-[8px] font-body text-[14px] font-semibold tracking-[-0.02em]
+    transition-all duration-200 focus-visible:outline-none min-h-[48px] px-4 max-w-full
     ${variant === 'on-dark' || variant === 'secondary'
       ? 'bg-white/10 text-[#F8F9FA] border border-white/20 hover:bg-white/15 hover:border-[#C9A227]/40 focus-visible:shadow-[0_0_0_4px_rgba(255,255,255,0.2)]'
       : variant === 'outline'
@@ -28,7 +28,7 @@ export default function ActionButton({
 
   const content = (
     <>
-      <span className="transition-transform duration-[450ms] [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] group-hover/action:translate-x-1.5 group-focus-visible/action:translate-x-1.5">
+      <span className="transition-transform duration-[450ms] [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] group-hover/action:translate-x-1.5 group-focus-visible/action:translate-x-1.5 break-words min-w-0">
         {children}
       </span>
       <svg

@@ -72,13 +72,13 @@ export default function PrivacyPolicyPage() {
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+            <div className="pt-4 border-t border-white/10 flex flex-col gap-3 w-full min-w-0">
               <button
                 onClick={handleCopyEmail}
-                className="w-full text-left p-3 rounded-[12px] bg-white/5 hover:bg-white/10 border border-white/10 text-[13px] text-[#CBD5E1] font-mono flex items-center justify-between transition-colors group"
+                className="w-full text-left p-3 rounded-[12px] bg-white/5 hover:bg-white/10 border border-white/10 text-[12.5px] sm:text-[13px] text-[#CBD5E1] font-mono flex items-center justify-between transition-colors group min-w-0"
               >
-                <span className="truncate group-hover:text-[#C9A227]">data-protection@blackmarkt.network</span>
-                <span className="text-[11px] bg-white/10 px-2 py-1 rounded text-white/70 shrink-0 ml-2">
+                <span className="truncate group-hover:text-[#C9A227] min-w-0 mr-2">data-protection@blackmarkt.network</span>
+                <span className="text-[11px] bg-white/10 px-2 py-1 rounded text-white/70 shrink-0">
                   {copiedEmail ? 'Copied!' : 'Copy'}
                 </span>
               </button>
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
               <ActionButton
                 href="mailto:data-protection@blackmarkt.network?subject=Privacy%20Inquiry%20-%20Data%20Protection%20Office"
                 variant="primary"
-                className="w-full text-[13px] py-2.5 h-auto min-h-[44px] justify-center gap-2 whitespace-normal text-center"
+                className="w-full text-[13px] sm:text-[13.5px] py-3 px-3 sm:px-4 h-auto min-h-[48px] justify-center text-center leading-snug break-words"
               >
                 Contact Data Protection Officer
               </ActionButton>
