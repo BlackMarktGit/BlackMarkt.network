@@ -241,7 +241,7 @@ export default function StrategicConsultationForm() {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="e.g. David Mensah"
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
 
@@ -256,7 +256,7 @@ export default function StrategicConsultationForm() {
                         value={formData.titleRole}
                         onChange={handleChange}
                         placeholder="e.g. Managing Partner / CEO / CFO"
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function StrategicConsultationForm() {
                         value={formData.organisation}
                         onChange={handleChange}
                         placeholder="Company or fund name"
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
 
@@ -289,7 +289,7 @@ export default function StrategicConsultationForm() {
                         value={formData.country}
                         onChange={handleChange}
                         placeholder="e.g. United Kingdom, Nigeria, Kenya"
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
                   </div>
@@ -307,7 +307,7 @@ export default function StrategicConsultationForm() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="e.g. d.mensah@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
 
@@ -322,7 +322,7 @@ export default function StrategicConsultationForm() {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+44 20 7000 0000 / +234..."
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
                   </div>
@@ -375,7 +375,7 @@ export default function StrategicConsultationForm() {
                         value={formData.objective}
                         onChange={handleChange}
                         placeholder="e.g. Project financing, co-investment..."
-                        className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>
                   </div>
@@ -391,7 +391,7 @@ export default function StrategicConsultationForm() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Outline transaction parameters, funding structures, target timeline..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm resize-none shadow-inner"
                     />
                   </div>
 

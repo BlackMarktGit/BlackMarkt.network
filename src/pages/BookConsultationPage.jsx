@@ -149,7 +149,7 @@ export default function BookConsultationPage() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. David Mensah"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
 
@@ -164,7 +164,7 @@ export default function BookConsultationPage() {
                   value={formData.titleRole}
                   onChange={handleChange}
                   placeholder="e.g. Managing Director / Partner"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function BookConsultationPage() {
                   value={formData.organization}
                   onChange={handleChange}
                   placeholder="e.g. Zenith Infrastructure Fund"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
 
@@ -197,7 +197,7 @@ export default function BookConsultationPage() {
                   value={formData.country}
                   onChange={handleChange}
                   placeholder="e.g. Ghana, South Africa, United Kingdom"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function BookConsultationPage() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="e.g. d.mensah@zenith.com"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export default function BookConsultationPage() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="e.g. +44 77 7419 0852"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function BookConsultationPage() {
                   value={formData.objective}
                   onChange={handleChange}
                   placeholder="e.g. Debt syndication, cross-border M&A..."
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -294,7 +294,7 @@ export default function BookConsultationPage() {
                 value={formData.summary}
                 onChange={handleChange}
                 placeholder="Briefly outline your transaction objectives, capital requirements, or strategic considerations..."
-                className="w-full p-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all resize-none"
+                className="w-full p-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all resize-none shadow-inner"
               />
             </div>
 

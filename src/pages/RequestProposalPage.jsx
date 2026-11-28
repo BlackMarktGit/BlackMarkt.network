@@ -128,7 +128,7 @@ export default function RequestProposalPage() {
                   value={formData.organization}
                   onChange={handleChange}
                   placeholder="e.g. Apex Horizon Capital"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
 
@@ -143,7 +143,7 @@ export default function RequestProposalPage() {
                   value={formData.contactName}
                   onChange={handleChange}
                   placeholder="e.g. Sarah Jenkins"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@ export default function RequestProposalPage() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="e.g. s.jenkins@apexhorizon.com"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
 
@@ -176,7 +176,7 @@ export default function RequestProposalPage() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="e.g. +44 20 7000 0000"
-                  className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                  className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function RequestProposalPage() {
                 value={formData.country}
                 onChange={handleChange}
                 placeholder="e.g. United Kingdom"
-                className="w-full h-11 px-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all"
+                className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
               />
             </div>
 
@@ -226,7 +226,7 @@ export default function RequestProposalPage() {
                 value={formData.scopeSummary}
                 onChange={handleChange}
                 placeholder="Describe the required advisory deliverables, transaction structure, or evaluation criteria..."
-                className="w-full p-4 rounded-lg bg-[#070D18] border border-white/15 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all resize-none"
+                className="w-full p-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all resize-none shadow-inner"
               />
             </div>
 

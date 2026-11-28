@@ -64,10 +64,10 @@ export default function LuxurySelect({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full h-11 px-4 rounded-lg bg-[#070D18] border transition-all duration-200 flex items-center justify-between text-left cursor-pointer select-none text-[14px] ${
+        className={`w-full h-11 px-4 rounded-lg bg-[#040810] border transition-all duration-200 flex items-center justify-between text-left cursor-pointer select-none text-[14px] ${
           isOpen
             ? 'border-[#C9A227] ring-1 ring-[#C9A227] shadow-[0_0_15px_rgba(201,162,39,0.2)]'
-            : 'border-white/15 hover:border-[#C9A227]/60'
+            : 'border-white/10 hover:border-[#C9A227]/60'
         }`}
       >
         <span className={`truncate font-medium ${selectedOption ? 'text-[#F8F9FA]' : 'text-[#64748B]'}`}>
@@ -96,7 +96,7 @@ export default function LuxurySelect({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-64 overflow-y-auto rounded-xl bg-[#070D18] border border-[#C9A227]/40 shadow-[0_16px_40px_rgba(0,0,0,0.95)] backdrop-blur-xl py-1.5 scrollbar-thin divide-y divide-white/5 animate-fadeIn"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-64 overflow-y-auto rounded-xl bg-[#040810] border border-[#C9A227]/40 shadow-[0_16px_40px_rgba(0,0,0,0.95)] backdrop-blur-xl py-1.5 scrollbar-thin divide-y divide-white/5 animate-fadeIn"
         >
           {options.map((opt, idx) => {
             const optVal = typeof opt === 'string' ? opt : opt.value;
