@@ -90,14 +90,9 @@ export default function TransactionDetailPage() {
           </div>
 
           <div className="pt-6 border-t border-white/10">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-white font-headings text-[20px] font-medium">
-                Key Advisory Services Delivered
-              </h3>
-              <span className="text-[12px] text-[#94A3B8]">
-                Click service to expand details
-              </span>
-            </div>
+            <h3 className="text-white font-headings text-[20px] font-medium mb-4">
+              Key Advisory Services Delivered
+            </h3>
 
             {/* Expandable Listings with Developed Empirical Content */}
             <div className="space-y-3">
