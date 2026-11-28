@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           {/* Right Column: DPO Summary Card */}
-          <div className="lg:col-span-5 xl:col-span-4 p-6 sm:p-8 rounded-[20px] bg-[#070D18]/90 border border-[#C9A227]/30 shadow-2xl flex flex-col justify-between gap-5">
+          <div className="lg:col-span-5 xl:col-span-4 p-5 sm:p-7 md:p-8 rounded-[20px] bg-[#070D18]/90 border border-[#C9A227]/30 shadow-2xl flex flex-col justify-between gap-5 overflow-hidden">
             <div>
               <span className="text-[11px] font-mono text-[#C9A227] uppercase tracking-widest block font-semibold mb-1">
                 Data Controller Representation
@@ -83,13 +83,13 @@ export default function PrivacyPolicyPage() {
                 </span>
               </button>
 
-              <ActionButton
+              <a
                 href="mailto:data-protection@blackmarkt.network?subject=Privacy%20Inquiry%20-%20Data%20Protection%20Office"
-                variant="primary"
-                className="w-full text-[13px] sm:text-[13.5px] py-3 px-3 sm:px-4 h-auto min-h-[48px] justify-center text-center leading-snug break-words"
+                className="w-full flex items-center justify-center gap-2 p-3.5 rounded-[10px] bg-[#C9A227] hover:bg-[#DFBA42] text-[#050505] font-body text-[13px] sm:text-[14px] font-semibold text-center transition-all duration-200 shadow-[0_4px_24px_rgba(201,162,39,0.35)] box-border select-none"
               >
-                Contact Data Protection Officer
-              </ActionButton>
+                <span>Contact Data Protection Officer</span>
+                <span className="shrink-0 text-[15px]">&rarr;</span>
+              </a>
             </div>
           </div>
         </div>
