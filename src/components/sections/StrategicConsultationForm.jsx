@@ -321,7 +321,7 @@ export default function StrategicConsultationForm() {
                         required
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+44 20 7000 0000 / +234..."
+                        placeholder="e.g. +44 20 7946 0192"
                         className="w-full px-4 py-3 rounded-xl bg-[#040810] border border-white/10 text-white placeholder-[#64748B] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-colors text-sm shadow-inner"
                       />
                     </div>

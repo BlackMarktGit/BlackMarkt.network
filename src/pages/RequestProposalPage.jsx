@@ -175,7 +175,7 @@ export default function RequestProposalPage() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="e.g. +44 20 7000 0000"
+                  placeholder="e.g. +44 20 7946 0192"
                   className="w-full h-11 px-4 rounded-lg bg-[#040810] border border-white/10 text-white placeholder-[#64748B] text-[14px] focus:outline-none focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227] transition-all shadow-inner"
                 />
               </div>
