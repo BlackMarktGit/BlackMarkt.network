@@ -18,6 +18,11 @@ Route::get('/', function () {
     return redirect()->route('admin.dashboard');
 });
 
+// Direct top-level login routes for https://admin.blackmarkt.network/login
+Route::get('/login', [AuthController::class, 'showLogin']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout']);
+
 // Admin Authentication Routes (Screenshot 4)
 Route::prefix('admin')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('admin.login');

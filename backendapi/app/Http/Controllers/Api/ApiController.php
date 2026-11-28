@@ -11,6 +11,8 @@ use App\Models\Practice;
 use App\Models\Transaction;
 use App\Models\Post;
 use App\Models\Inquiry;
+use App\Mail\MandateInquiryNotification;
+use Illuminate\Support\Facades\Mail;
 use App\Models\Newsletter;
 use Illuminate\Support\Facades\Cache;
 
@@ -182,6 +184,16 @@ class ApiController extends Controller
         $validated['status'] = 'Unread';
 
         $inquiry = Inquiry::create($validated);
+
+        // Send email alert to advisory desk
+        try {
+            $notificationRecipient = config('mail.from.address', env('MAIL_RECIPIENT', env('MAIL_USERNAME')));
+            if ($notificationRecipient) {
+                Mail::to($notificationRecipient)->send(new MandateInquiryNotification($inquiry));
+            }
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::warning('Could not dispatch inquiry email: ' . $e->getMessage());
+        }
 
         return response()->json([
             'status' => 'success',
