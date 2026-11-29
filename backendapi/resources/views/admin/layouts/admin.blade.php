@@ -121,7 +121,7 @@
                 <!-- 6. Pages Management -->
                 <a href="{{ route('admin.pages.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors {{ request()->routeIs('admin.pages.*') ? 'bg-[#C9A227] !text-black font-semibold shadow-md shadow-[#C9A227]/20' : '' }}">
                     <i data-lucide="layers" class="w-4 h-4"></i>
-                    <span>Website Pages</span>
+                    <span>Pages</span>
                 </a>
 
                 <!-- 7. Hub Locations -->
